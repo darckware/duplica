@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, Check, ChevronDown, FilterX, Pencil, Plus, RefreshCw, Search, ShieldCheck, Trash2, X } from "lucide-react";
 import { Fragment, FormEvent, ReactNode, RefObject, useRef, useState } from "react";
 import { SignaturePad, SignaturePadHandle } from "../../../shared/ui/signature-pad";
-import { useForm } from "react-hook-form";
+import { type Resolver, useForm } from "react-hook-form";
 import { Badge } from "../../../shared/ui/badge";
 import { Button } from "../../../shared/ui/button";
 import { WhatsAppLink } from "../../../shared/ui/whatsapp-link";
@@ -230,7 +230,7 @@ function RequestForm(props: {
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<RequestDraft>({
-    resolver: zodResolver(requestDraftSchema),
+    resolver: zodResolver(requestDraftSchema) as Resolver<RequestDraft>,
     defaultValues: editingRequest
       ? {
           ...requestToDraft(editingRequest),
