@@ -1,10 +1,11 @@
 import { apiFetch } from "../../../shared/api/apiClient";
-import { SystemVersionInfo } from "../model/types";
+import { ChangelogRelease, SystemVersionInfo } from "../model/types";
 
 interface ApiSystemVersion {
   application_version: string;
   git_sha: string;
   database_revision: string;
+  changelog?: ChangelogRelease[];
 }
 
 export function createSystemRepository() {
@@ -15,6 +16,7 @@ export function createSystemRepository() {
         applicationVersion: result.application_version,
         gitSha: result.git_sha,
         databaseRevision: result.database_revision,
+        changelog: result.changelog ?? [],
       };
     },
   };

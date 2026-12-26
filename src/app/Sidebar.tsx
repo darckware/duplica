@@ -1,4 +1,4 @@
-import { BadgeInfo, BarChart3, Building2, Check, ChevronsLeft, ChevronsRight, ClipboardList, Contact, Key, Lock, LogOut, Monitor, Moon, Printer, RefreshCw, ShieldCheck, Sun, User as UserIcon, Users } from "lucide-react";
+import { BadgeInfo, BarChart3, Building2, Check, ChevronsLeft, ChevronsRight, ClipboardList, Contact, Key, Lock, LogOut, Monitor, Moon, Printer, RefreshCw, ShieldCheck, Sun, Tag, User as UserIcon, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../shared/lib/utils";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "../shared/ui/dropdown-menu";
@@ -10,7 +10,7 @@ import { Avatar } from "../shared/ui/avatar";
 import { LogoMark } from "./Logo";
 import { ThemeMode } from "./theme";
 
-export type ShellView = "dashboard" | "requests" | "units" | "people" | "printFleet" | "users" | "profiles" | "audit";
+export type ShellView = "dashboard" | "requests" | "units" | "people" | "printFleet" | "users" | "profiles" | "audit" | "version";
 
 const COLLAPSE_STORAGE_KEY = "grafica.semed.sidebarCollapsed";
 
@@ -96,6 +96,7 @@ export function Sidebar(props: {
         ...(canManageUsers ? [{ view: "users" as const, label: "Usuários", icon: Users }] : []),
         ...(canManageUsers ? [{ view: "profiles" as const, label: "Perfis de Acesso", icon: Lock }] : []),
         ...(canManageAudit ? [{ view: "audit" as const, label: "Auditoria", icon: ShieldCheck }] : []),
+        { view: "version" as const, label: "Versão", icon: Tag },
       ],
     },
   ].filter((group) => group.items.length > 0);

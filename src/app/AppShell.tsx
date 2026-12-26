@@ -59,6 +59,8 @@ import { AuditSortKey, filterAuditEntries, sortAuditEntries, SortDirection as Au
 import { AuditView } from "../features/audit/ui/AuditView";
 import { useAuditQuery, useClearAuditMutation } from "../features/audit/model/queries";
 import { PrintFleetView } from "../features/print-fleet/ui/PrintFleetView";
+import { VersionControlView } from "../features/system/ui/VersionControlView";
+import { NewVersionBanner } from "../features/system/ui/NewVersionBanner";
 
 // Autenticação continua fora do TanStack Query — login/sessão não é "estado
 // do servidor" cacheável do mesmo jeito que listas de domínio, e usersRepo
@@ -782,9 +784,12 @@ export function AppShell() {
                 onClearFilters={handleClearAuditFilters}
               />
             )}
+
+            {activeView === "version" && <VersionControlView />}
           </>
         )}
       </main>
+      <NewVersionBanner />
     </div>
   );
 }
